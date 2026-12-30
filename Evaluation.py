@@ -97,7 +97,7 @@ class HeuristicTwo(Evaluation):
 
         # check vertical if there is a threat
         for i in range(4):
-            for j in range(5):
+            for j in range(8):
                 if [self.board.board[i][j], self.board.board[i + 1][j], self.board.board[i + 2][j],
                     self.board.board[i + 3][j]] == \
                         threat_windows[1]:
@@ -112,7 +112,7 @@ class HeuristicTwo(Evaluation):
 
         # check diagonal if there is a threat from either side
         for i in range(4):
-            for j in range(3, 7):
+            for j in range(3, 8):
                 if [self.board.board[i][j], self.board.board[i + 1][j - 1], self.board.board[i + 2][j - 2],
                     self.board.board[i + 3][j - 3]] in threat_windows:
                     threat_count += 1

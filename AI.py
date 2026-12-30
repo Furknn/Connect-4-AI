@@ -34,9 +34,10 @@ class AI(Player):
             # Simulate making a move in the current column
             board_copy.insert(self.symbol, column)
             # Calculate the score for the current move using minimax with alpha-beta pruning
-            score = self.minimax(board_copy, self.evaluation_strategy.depth, False, float('-inf'), float('inf'))
+            score = self.minimax(board_copy, 1, False, float('-inf'), float('inf'))
             # Update the best score and best column if necessary
-            if score > best_score:
+            # (best_column is None: keep a legal move even if every move loses)
+            if best_column is None or score > best_score:
                 best_score = score
                 best_column = column
             elif score == best_score:
@@ -56,7 +57,11 @@ class AI(Player):
         if board.check_win(self.get_opponent_symbol()):
             return float('-inf')
 
-        if depth == self.evaluation_strategy.depth:
+        if board.is_full():
+            return 0
+
+        # depth counts the moves already made in this search, starting at 1
+        if depth >= self.evaluation_strategy.depth:
             return self.evaluation_strategy.eval(board, self.symbol)
 
         if maximizing_player:
